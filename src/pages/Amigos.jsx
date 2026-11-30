@@ -8,6 +8,7 @@ import Icon from '../components/Icon.jsx'
 import AvatarBase from '../components/Avatar.jsx'
 import CriarArroba from '../components/CriarArroba.jsx'
 import { Empty, Seg, toast } from '../components/ui.jsx'
+import Ranking from './amigos/Ranking.jsx'
 import Medalha from '../components/Medalha.jsx'
 import { CATEGORIAS, NOME_TIER, TIERS, avaliarEst } from '../lib/conquistas.js'
 import { todayISO } from '../lib/dates.js'
@@ -30,7 +31,7 @@ export default function Amigos() {
   const { go, entrar } = useNav()
   const sessao = sync.sessao
   const A = useAmigos(sessao)
-  const [secao, setSecao] = useState('ofensivas')
+  const [secao, setSecao] = useState('ranking')
   const [ocupado, setOcupado] = useState(false)
   const [ver, setVer] = useState(null) // user_id do amigo cujo perfil está aberto
 
@@ -96,8 +97,9 @@ export default function Amigos() {
     <>
       {cabeca}
       <MeuCodigo eu={D.eu} irPerfil={() => go('perfil')} />
-      <div className="ev-abas"><Seg value={secao} onChange={setSecao} options={[['ofensivas', <>Ofensivas juntos{nConvites > 0 && <b className="bolinha in">{nConvites}</b>}</>], ['amigos', <>Amigos{nPedidos > 0 && <b className="bolinha in">{nPedidos}</b>}</>]]} /></div>
+      <div className="ev-abas"><Seg value={secao} onChange={setSecao} options={[['ranking', 'Ranking'], ['ofensivas', <>Ofensivas juntos{nConvites > 0 && <b className="bolinha in">{nConvites}</b>}</>], ['amigos', <>Amigos{nPedidos > 0 && <b className="bolinha in">{nPedidos}</b>}</>]]} /></div>
       {A.erro && <div className="note warn" style={{ marginBottom: 12 }}>{A.erro}</div>}
+      {secao === 'ranking' && <Ranking D={D} uid={sessao.id} Avatar={Avatar} irAmigos={() => setSecao('amigos')} />}
       {secao === 'ofensivas' && <Ofensivas D={D} uid={sessao.id} tenta={tenta} ocupado={ocupado} irAmigos={() => setSecao('amigos')} />}
       {secao === 'amigos' && <Lista D={D} uid={sessao.id} tenta={tenta} ocupado={ocupado} abrir={setVer} />}
     </>

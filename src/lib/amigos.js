@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from './supabase.js'
 import { addDays, diffDays, todayISO } from './dates.js'
-import { aguaDoDia, metaAgua, statusDia } from './metrics.js'
+import { aguaDoDia, metaAgua, pesagensOrdenadas, statusDia } from './metrics.js'
 import { estatisticas } from './conquistas.js'
 
 // Amigos e ofensivas em grupo (tabelas criadas por supabase/amigos.sql).
@@ -110,7 +110,9 @@ export async function atualizarPerfil(uid, campos) {
 // Números do perfil que os amigos podem ver: maior ofensiva, água total e as estatísticas das conquistas
 export function resumoPerfil(s, hoje = todayISO()) {
   const e = estatisticas(s, hoje)
-  return { ...e, maiorOfensiva: Math.max(e.seqTreino, e.seqDieta, e.seqAgua) }
+  // últimas pesagens (data e kg) para o ranking de perda de peso entre amigos
+  const pesos = pesagensOrdenadas(s).filter((p) => p.kg > 0).slice(-12).map((p) => ({ d: p.data, kg: p.kg }))
+  return { ...e, pesos, maiorOfensiva: Math.max(e.seqTreino, e.seqDieta, e.seqAgua) }
 }
 export async function usuarioDisponivel(u) {
   const { data, error } = await supabase.rpc('usuario_disponivel', { u: limpaUsuario(u) })
@@ -200,7 +202,7 @@ export function calcularOfensiva({ tipo, inicio }, uids, checkins, hoje = todayI
 
 // ---------- publicar os check-ins do dia deste aparelho ----------
 const mapa = (v) => (v === 'pending' ? 'pend' : v)
-export function checkinsRecentes(s, hoje = todayISO(), n = 7) {
+export function checkinsRecentes(s, hoje = todayISO(), n = 30) {
   const out = []
   for (let i = n - 1; i >= 0; i--) {
     const data = addDays(hoje, -i)
