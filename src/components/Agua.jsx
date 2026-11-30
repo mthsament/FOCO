@@ -166,7 +166,7 @@ export default function Agua({ iso }) {
           {[100, 200, 300, 500].map((v) => <button key={v} className="btn sm" onClick={() => add(v)}>+{v}</button>)}
         </div>
         <form className="row agua-custom" onSubmit={(e) => { e.preventDefault(); aplicar(1) }}>
-          <input type="number" inputMode="numeric" min="1" max="5000" step="10" placeholder="ml exato" aria-label="Quantidade em mililitros" value={custom} onChange={(e) => setCustom(e.target.value)} />
+          <input type="number" inputMode="numeric" min="1" max="5000" step="any" placeholder="ml exato" aria-label="Quantidade em mililitros" value={custom} onChange={(e) => setCustom(e.target.value)} />
           <button type="submit" className="btn sm pri" disabled={!qtd}>Adicionar</button>
           <button type="button" className="btn sm" onClick={() => aplicar(-1)} disabled={!qtd || ml === 0}>Remover</button>
         </form>
