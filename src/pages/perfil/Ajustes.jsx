@@ -134,23 +134,7 @@ export default function Ajustes() {
         {s.meta.ultimaImportacao && <p className="mut small" style={{ marginTop: 10 }}>Última importação: {new Date(s.meta.ultimaImportacao).toLocaleString('pt-BR')}</p>}
       </div>
 
-      <div className="card">
-        <h2><Icon name="watch" /> Relógio e balança</h2>
-        <p className="small"><b>Relógio (Fitbeing):</b> exporte a corrida do Fitbeing ou do Strava em GPX/TCX e importe no Plano, seção Corrida (botão “Importar GPX/TCX”). Distância, tempo e FC média entram sozinhos.</p>
-        <p className="small"><b>Balança de bioimpedância:</b> use a aba Evolução, seção Medir, para conectar por Bluetooth, importar o CSV do app da balança ou digitar as medidas.</p>
-        <div className="note">No iPhone, um app instalado pelo Safari não lê o Apple Health nem usa Bluetooth. Por isso a integração direta precisa de uma camada extra, que está no roadmap.</div>
-      </div>
-
       <CardVersao />
-
-      <div className="card">
-        <h2><Icon name="phone" /> Instalar no celular</h2>
-        <ul className="clean small">
-          <li><b>iPhone:</b> abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.</li>
-          <li><b>PC (Chrome/Edge):</b> ícone de instalar na barra de endereço.</li>
-          <li>Os dados ficam no aparelho e, se você entrar na conta em Sincronizar aparelhos, também na nuvem. Sem login, use o backup para levar os dados de um aparelho para outro.</li>
-        </ul>
-      </div>
 
       <div className="card">
         <h2><Icon name="save" /> Backup</h2>
