@@ -1,6 +1,6 @@
 import { useApp } from '../store.jsx'
 import { reagir } from '../lib/mascoteEventos.js'
-import { refeicoesDoDia } from '../lib/metrics.js'
+import { metas, pesoAtual, refeicoesDoDia } from '../lib/metrics.js'
 import { PERIODOS, periodoDaRefeicao, usePeriodoAgora } from '../lib/periodos.js'
 import { Bar, Check, r0 } from './ui.jsx'
 
@@ -114,6 +114,7 @@ export function MealList({ iso, compacto = false, periodo, agrupar = false, aoVe
 export function Habitos({ iso }) {
   const { s, update } = useApp()
   const l = s.logs.dieta[iso] || {}
+  const m = metas(s.perfil, pesoAtual(s))
   const set = (k, v) =>
     update((x) => {
       diaLog(x, iso)[k] = v
@@ -124,7 +125,7 @@ export function Habitos({ iso }) {
         <Check on={!!l.creatina} onClick={() => set('creatina', !l.creatina)} label="Creatina" />
         <div>
           <b>Creatina</b>
-          <div className="mut small">3 a 5 g com o café</div>
+          <div className="mut small">{m ? `${m.creatina.toLocaleString('pt-BR')} g` : '3 a 5 g'} com o café</div>
         </div>
       </div>
       <div>

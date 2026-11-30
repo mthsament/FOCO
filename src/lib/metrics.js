@@ -3,8 +3,9 @@ import { DIAS, addDays, dateOf, diffDays, fromISO, mondayOf, planWeek, todayISO,
 export const inicioDoPlano = (s) => s.perfil.inicio || s.plan.corrida?.inicio || s.plan.academiaInicio || null
 
 // ---------- Metas calculadas (mesmas fórmulas da planilha: Mifflin-St Jeor) ----------
-export function metas(perfil) {
-  const { pesoInicial: peso, altura, idade, sexo, fatorAtividade, deficit, protKg, gordKg } = perfil
+export function metas(perfil, pesoKg) {
+  const { pesoInicial, altura, idade, sexo, fatorAtividade, deficit, protKg, gordKg } = perfil
+  const peso = pesoKg || pesoInicial
   if (!peso || !altura || !idade) return null
   const tmb = 10 * peso + 6.25 * altura * 100 - 5 * idade + (String(sexo).toUpperCase() === 'M' ? 5 : -161)
   const gasto = tmb * (fatorAtividade || 1.5)
@@ -12,7 +13,9 @@ export function metas(perfil) {
   const prot = peso * (protKg || 1.5)
   const gord = peso * (gordKg || 0.6)
   const carb = (meta - prot * 4 - gord * 9) / 4
-  return { imc: peso / altura ** 2, tmb, gasto, meta, prot, gord, carb, perdaSemanal: ((deficit || 0) * 7) / 7700 }
+  // Creatina: 0,05 g/kg, dentro da faixa usual de 3 a 5 g/dia
+  const creatina = Math.min(5, Math.max(3, Math.round(peso * 0.05 * 2) / 2))
+  return { imc: peso / altura ** 2, tmb, gasto, meta, prot, gord, carb, creatina, perdaSemanal: ((deficit || 0) * 7) / 7700 }
 }
 
 // ---------- O que o plano diz para uma data ----------

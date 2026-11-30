@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../store.jsx'
 import { useNav } from '../App.jsx'
 import { DIAS, DIAS_LABEL, todayISO } from '../lib/dates.js'
-import { metas } from '../lib/metrics.js'
+import { metas, pesoAtual } from '../lib/metrics.js'
 import { DayPicker, Empty, Seg, num, r0, r1 } from '../components/ui.jsx'
 import { Habitos, MealList } from '../components/Dia.jsx'
 import Icon from '../components/Icon.jsx'
@@ -132,7 +132,7 @@ const CAMPOS = [
 function Metas() {
   const { s, update } = useApp()
   const p = s.perfil
-  const m = metas(p)
+  const m = metas(p, pesoAtual(s))
   const d = s.plan.dieta
   const totalPlano = d.distribuicao.filter((x) => !x.opcional).reduce((a, x) => a + x.kcal, 0)
   const set = (k, v) => update((x) => { x.perfil[k] = v })
@@ -161,6 +161,7 @@ function Metas() {
           <div className="kpis">
             <div className="kpi"><div className="v">{r0(m.meta)}</div><div className="l">kcal por dia (meta)</div></div>
             <div className="kpi"><div className="v">{r0(m.prot)} g</div><div className="l">proteína</div></div>
+            <div className="kpi"><div className="v">{m.creatina.toLocaleString('pt-BR')} g</div><div className="l">creatina</div></div>
             <div className="kpi"><div className="v">{r0(m.carb)} g</div><div className="l">carboidrato</div></div>
             <div className="kpi"><div className="v">{r0(m.gord)} g</div><div className="l">gordura</div></div>
             <div className="kpi"><div className="v">{r1(m.imc)}</div><div className="l">IMC</div></div>

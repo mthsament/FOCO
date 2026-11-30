@@ -47,7 +47,7 @@ export default function Hoje() {
   const seqT = sequencia(s, 'treino')
   const seqD = sequencia(s, 'dieta')
   const seqA = sequenciaAgua(s)
-  const m = metas(s.perfil)
+  const m = metas(s.perfil, pesoAtual(s))
   const ref = pesoAtual(s)
 
   const segunda = mondayOf(iso)
