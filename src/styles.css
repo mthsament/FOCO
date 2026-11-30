@@ -101,6 +101,8 @@ h2 .ico { width: 1.05em; height: 1.05em; margin-right: 2px; color: var(--acc); }
 .agua-v b { color: var(--blue); transition: color 500ms var(--ease-out); } .agua-v span { font-size: 22px; color: var(--mut); }
 .agua-msg { color: var(--mut); font-size: 14px; margin: 2px 0 10px; }
 .agua-btns { gap: 8px; }
+.agua-custom { gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.agua-custom input { flex: 1 1 90px; min-width: 0; width: 90px; }
 .agua-sem { display: flex; gap: 4px; margin-top: 12px; }
 .agua-sem .dia { flex: 1; display: grid; justify-items: center; gap: 1px; color: var(--mut); opacity: .55; }
 .agua-sem .dia .ico { width: 20px; height: 20px; }

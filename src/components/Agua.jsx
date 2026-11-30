@@ -122,6 +122,14 @@ export default function Agua({ iso }) {
     })
   }
 
+  const [custom, setCustom] = useState('')
+  const qtd = Math.min(5000, Math.round(Number(custom)) || 0)
+  const aplicar = (sinal) => {
+    if (!qtd) return
+    add(sinal * qtd)
+    setCustom('')
+  }
+
   const dias = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(iso, i - 6)
     return { d, ok: aguaDoDia(s, d) >= meta, hoje: d === hoje, ml: aguaDoDia(s, d) }
@@ -155,10 +163,13 @@ export default function Agua({ iso }) {
           {cheia ? 'Meta batida! Hidratação em dia.' : ml === 0 ? 'Comece a encher a garrafa.' : `Faltam ${L(falta)} L (${Math.round(pct * 100)}%)`}
         </div>
         <div className="row wrap agua-btns">
-          <button className="btn sm" onClick={() => add(-250)} aria-label="Remover 250 mililitros" disabled={ml === 0}>−250</button>
-          <button className="btn sm" onClick={() => add(250)}>+250 ml</button>
-          <button className="btn sm" onClick={() => add(500)}>+500</button>
+          {[100, 200, 300, 500].map((v) => <button key={v} className="btn sm" onClick={() => add(v)}>+{v}</button>)}
         </div>
+        <form className="row agua-custom" onSubmit={(e) => { e.preventDefault(); aplicar(1) }}>
+          <input type="number" inputMode="numeric" min="1" max="5000" step="10" placeholder="ml exato" aria-label="Quantidade em mililitros" value={custom} onChange={(e) => setCustom(e.target.value)} />
+          <button type="submit" className="btn sm pri" disabled={!qtd}>Adicionar</button>
+          <button type="button" className="btn sm" onClick={() => aplicar(-1)} disabled={!qtd || ml === 0}>Remover</button>
+        </form>
         <div className="agua-sem" role="group" aria-label="Últimos 7 dias">
           {dias.map(({ d, ok, hoje: h, ml: m }) => (
             <span key={d} className={'dia' + (ok ? ' ok' : '') + (h ? ' hoje' : '')} title={`${d.slice(8)}/${d.slice(5, 7)}: ${L(m)} L`}>

@@ -105,7 +105,13 @@ export function sequencia(s, tipo, hoje = todayISO()) {
 
 // ---------- Água ----------
 export const META_AGUA_PADRAO = 3500
-export const metaAgua = (s) => s.perfil.metaAgua || META_AGUA_PADRAO
+// Meta recomendada: 35 ml por kg do peso atual (arredondada para 50 ml)
+export const metaAguaAuto = (s) => {
+  const kg = pesoAtual(s)
+  return kg > 0 ? Math.round((kg * 35) / 50) * 50 : META_AGUA_PADRAO
+}
+// Meta manual (Ajustes) tem prioridade; sem ela, calcula pelo peso
+export const metaAgua = (s) => s.perfil.metaAgua || metaAguaAuto(s)
 export const aguaDoDia = (s, iso) => s.logs.dieta[iso]?.agua || 0
 
 // Ofensiva de água: dias seguidos batendo a meta. Hoje ainda em andamento não quebra a sequência.
